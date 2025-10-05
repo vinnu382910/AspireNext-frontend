@@ -1,70 +1,228 @@
-# Getting Started with Create React App
+# 🎓 College Dashboard Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A **React + Redux** frontend application for the **College Dashboard** — where users can explore colleges, write reviews, and manage their favorite colleges.
+This frontend integrates seamlessly with the Node.js + Express backend.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📋 Table of Contents
 
-### `npm start`
+* [✨ Features](#-features)
+* [🧠 Tech Stack](#-tech-stack)
+* [📁 Folder Structure](#-folder-structure)
+* [⚙️ Setup & Installation](#️-setup--installation)
+* [🌙 Dark & Light Theme](#-dark--light-theme)
+* [🔐 Authentication Flow](#-authentication-flow)
+* [🌐 API Integration](#-api-integration)
+* [🧩 Redux Store Overview](#-redux-store-overview)
+* [🚀 Available Scripts](#-available-scripts)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## ✨ Features
 
-### `npm test`
+✅ Browse and filter colleges by **location**, **course**, **fees**, and **keywords**
+✅ View college details
+✅ Add or remove colleges from **favorites**
+✅ Write and view **reviews** (for registered users)
+✅ **Register/Login/Logout** with JWT token-based authentication
+✅ **Dark / Light Mode** with preference saved in localStorage
+✅ Global state management using **Redux Toolkit**
+✅ Clean and responsive UI
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🧠 Tech Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Category           | Technology                            |
+| ------------------ | ------------------------------------- |
+| Frontend Framework | React.js                              |
+| State Management   | Redux Toolkit                         |
+| Routing            | React Router DOM                      |
+| HTTP Requests      | Axios                                 |
+| Styling            | CSS (Custom + Theming)                |
+| Persistence        | LocalStorage (for theme & auth token) |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📁 Folder Structure
 
-### `npm run eject`
+```
+college-dashboard-frontend/
+├─ src/
+│  ├─ api/
+│  │  └─ axios.js                 # Axios base config
+│  ├─ app/
+│  │  └─ store.js                 # Redux store setup
+│  ├─ components/
+│  │  ├─ Navbar/                  # Navbar component
+│  │  │  ├─ index.js
+│  │  │  └─ index.css
+│  │  ├─ CollegeCard/             # Reusable card for colleges
+│  │  │  ├─ index.js
+│  │  │  └─ index.css
+│  │  ├─ Loader.js
+│  │  └─ ThemeToggle.js           # Dark/Light mode switch
+│  ├─ features/
+│  │  ├─ auth/                    # Auth slice (login/register/logout)
+│  │  │  └─ authSlice.js
+│  │  ├─ colleges/                # College listing & filters
+│  │  │  ├─ collegesSlice.js
+│  │  │  └─ Colleges.js
+│  │  ├─ favorites/               # Add/remove favorites
+│  │  │  └─ favoritesSlice.js
+│  │  ├─ reviews/                 # Write and view reviews
+│  │  │  └─ reviewsSlice.js
+│  │  └─ theme/                   # Theme state management
+│  │     └─ themeSlice.js
+│  ├─ pages/
+│  │  ├─ Home.js
+│  │  ├─ Login.js
+│  │  ├─ Register.js
+│  │  ├─ Favorites.js
+│  │  ├─ Reviews.js
+│  │  └─ Logout.js
+│  ├─ App.js                      # Main routes + layout
+│  ├─ index.js                    # React root + Provider
+│  └─ index.css                   # Global styles
+├─ .env                           # API base URL
+├─ package.json
+└─ README.md
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## ⚙️ Setup & Installation
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1. **Clone the repository:**
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+   ```bash
+   git clone https://github.com/your-username/college-dashboard-frontend.git
+   cd college-dashboard-frontend
+   ```
 
-## Learn More
+2. **Install dependencies:**
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+   ```bash
+   npm install
+   ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+3. **Set your backend URL in `.env`:**
 
-### Code Splitting
+   ```
+   REACT_APP_API_URL=http://localhost:5000
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+4. **Run the application:**
 
-### Analyzing the Bundle Size
+   ```bash
+   npm start
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+5. Open your browser → [http://localhost:3000](http://localhost:3000)
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🌙 Dark & Light Theme
 
-### Advanced Configuration
+* Users can toggle between **Dark** 🌑 and **Light** ☀️ themes using the theme switch in the Navbar.
+* The preference is saved in `localStorage`, so the theme persists after page reloads.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```js
+// Example: localStorage theme persistence
+localStorage.setItem("theme", "dark");
+const theme = localStorage.getItem("theme");
+```
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🔐 Authentication Flow
 
-### `npm run build` fails to minify
+| Action               | Description                                         |
+| -------------------- | --------------------------------------------------- |
+| **Register**         | `/register` page creates a new account              |
+| **Login**            | `/login` page verifies credentials & stores JWT     |
+| **Protected Routes** | `/favorites` & `/reviews` require token             |
+| **Logout**           | Clears token & redirects to logout page             |
+| **Auto Redirect**    | Logged-in users cannot revisit login/register pages |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Example Flow:**
+→ User visits `/colleges` → Clicks “Add to Favorite”
+→ If not logged in → Prompt “Create account to add favorite”
+→ After login → Can add/remove colleges from favorites instantly
+
+---
+
+## 🌐 API Integration
+
+All API calls are made using Axios.
+
+Example: **Fetching Colleges**
+
+```js
+const resp = await axios.get(`/colleges?location=Hyderabad&course=Computer%20Science`);
+```
+
+Example: **Adding Favorite**
+
+```js
+await axios.post(`/favorites`, { collegeId }, {
+  headers: { Authorization: `Bearer ${token}` }
+});
+```
+
+---
+
+## 🧩 Redux Store Overview
+
+| Slice              | Purpose                                                |
+| ------------------ | ------------------------------------------------------ |
+| **authSlice**      | Handles login, registration, logout, token persistence |
+| **collegesSlice**  | Fetches and filters colleges                           |
+| **favoritesSlice** | Manages favorite colleges                              |
+| **reviewsSlice**   | Manages reviews                                        |
+| **themeSlice**     | Toggles dark/light mode                                |
+
+Each slice uses **Redux Toolkit's createAsyncThunk** for async requests.
+
+---
+
+## 🚀 Available Scripts
+
+| Command         | Description                 |
+| --------------- | --------------------------- |
+| `npm start`     | Run app in development mode |
+| `npm run build` | Build for production        |
+| `npm test`      | Run tests                   |
+| `npm run lint`  | Run linting                 |
+
+---
+
+## 🧠 Notes
+
+* If **no colleges found** after applying filters, a “No Colleges Found” message is shown (no server errors).
+* Theme is applied globally using Redux state and CSS variables.
+* Favorites and reviews require user authentication.
+* All API URLs are relative to `REACT_APP_API_URL` from `.env`.
+
+---
+
+## 💡 Example Screens
+
+| Page               | Description                               |
+| ------------------ | ----------------------------------------- |
+| **Home**           | App introduction with navigation          |
+| **Colleges**       | Search, filter, and sort college listings |
+| **Favorites**      | View & manage favorite colleges           |
+| **Reviews**        | Post and view reviews                     |
+| **Login/Register** | Authentication forms                      |
+| **Logout**         | Confirmation message                      |
+
+---
+
+## ✅ Conclusion
+
+This frontend is built with scalability and clarity in mind, following modern React + Redux best practices.
+You can now connect this frontend with your backend (`college-dashboard-backend`) to have a complete **MERN stack College Dashboard application**.
+
+---
